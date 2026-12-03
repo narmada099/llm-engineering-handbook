@@ -1,0 +1,32 @@
+{
+  "clearance": {
+    "receipt": "F-104 · Pocket notebook · Clearance · Purchased 12 days ago",
+    "question": "Can I return my clearance notebook 12 days after purchase?",
+    "evidence": ["Clearance returns", "7 days from purchase"],
+    "answer": "The clearance window is 7 days. Day 12 is outside it."
+  },
+  "standard": {
+    "receipt": "F-105 · Writing pad · Standard · Purchased 16 days ago",
+    "question": "How many days do I get for a standard purchase?",
+    "evidence": ["Standard returns", "30 days from purchase"],
+    "answer": "The standard window is 30 days. This purchase is still within it."
+  },
+  "damage": {
+    "receipt": "F-106 · Box of cards · Delivered yesterday",
+    "question": "My parcel arrived damaged. How soon should I send a photo?",
+    "evidence": ["Damaged deliveries", "within 48 hours"],
+    "answer": "Send a photo within 48 hours of delivery."
+  },
+  "gift": {
+    "receipt": "F-107 · Pencil case · Standard · Gift receipt",
+    "question": "For a standard purchase, how many days do I have, and is a paper or gift receipt accepted?",
+    "evidence": ["30 days from purchase", "A gift receipt also works"],
+    "answer": "The window is 30 days. Either the paper receipt or a gift receipt works."
+  },
+  "engraving": {
+    "receipt": "F-108 · Engraved cover · Standard · Purchased today",
+    "question": "Is the engraving fee refundable if I return my standard notebook?",
+    "evidence": [],
+    "answer": "The desk copy does not say whether the engraving fee is refundable."
+  }
+}
