@@ -1,9 +1,17 @@
-# What is a token?
+# Why does a model count tokens?
 
-You see the word *raincoat*. A model might receive it as one piece or as two pieces, *rain* and *coat*. Each piece is called a **token**. The exact split depends on the model’s tokenizer, the component that turns text into a sequence of numbered pieces.
+You can count the words in *We’ll meet at 9:15* by eye. A model needs a repeatable way to turn the same text into numbers. A **tokenizer** does that by breaking the text into units from a vocabulary and assigning each unit an ID. A token can represent a whole word, part of a word, punctuation, or other parts of the text. Spaces can affect the split. Different tokenizers can divide the same sentence differently.
 
-Why bother with pieces? A vocabulary can reuse *rain* across words such as *raincoat* and *rainfall*. It can also represent an unfamiliar name by breaking it into smaller parts. Spaces and punctuation can be part of tokens, too.
+Imagine a small vocabulary that already contains *rain* and *coat*. It can represent *raincoat* with those two pieces. A different vocabulary might contain *raincoat* as one piece. Both can reconstruct the original word. The difference matters to the model because it processes one sequence of IDs and generates new IDs from its own vocabulary. The split here is illustrative. To measure a real request you need the tokenizer or usage information for the model you're using.
 
-When a model produces an answer, each prediction adds one token. Even a single printed word can take more than one prediction.
+## Why engineers care
 
-[When did it learn which token might come next?](when-does-a-model-learn.md)
+A model has a **context window**, a limit on how much information it can work with in one request. Think of a hypothetical model with room for 8,000 tokens shared between input and output. Say the instructions and question use 500, and you reserve 1,000 for the reply. That leaves at most 6,500 for documents and conversation history. A 7,000-token document already puts you over budget. Shortening the user's ten-word question will barely help. Real APIs can impose additional output limits and count message formatting or tool descriptions too.
+
+Tokens also help explain why a long answer can feel slow. The service first processes the input. Then it generates the answer a little at a time. Streaming lets a reader start reading while this is happening. It doesn't remove the remaining work. If your user wants a three-word status, asking for a detailed explanation and hiding most of it in the interface still makes the system generate that explanation.
+
+Here's a budgeting habit worth keeping. Before increasing the context window, look at what is consuming it. In a chat that includes the same manual on every turn, the expensive part might be your app quietly sending the manual again.
+
+---
+
+Continue reading · [When does a model learn?](when-does-a-model-learn.md)
