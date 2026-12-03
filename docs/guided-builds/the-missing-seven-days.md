@@ -8,4 +8,4 @@ An app can divide the work the same way. First it searches the policy for a pass
 
 If the assistant promises thirty days again, you have somewhere to look. Did the search bring back the clearance rule? If it did, how did the assistant use it?
 
-[Back to the seven-day return](../fundamentals/what-can-the-model-see.md)
+[Back to the seven-day return](the-seven-day-return.md)

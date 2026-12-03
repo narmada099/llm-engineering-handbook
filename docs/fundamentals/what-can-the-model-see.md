@@ -1,23 +1,10 @@
-# The seven-day return
+# What can the model see in a conversation?
 
-You bought a notebook on clearance twelve days ago. “Can I still return it?” you ask the shop’s AI assistant.
+> **You:** My train leaves at 8:10.  
+> **You:** Remind me what time I’m leaving?
 
-“Sure. You have thirty days.”
+You can answer by glancing up one line. So can the model **if the app includes that first message** when it requests the reply. Give it only the second message and the departure time is anybody’s guess.
 
-At the counter, the cashier turns down the return. You both used the same shop policy. How did you get different answers?
+Your question is a **prompt**. The information available to the model for this reply is its **context**. That can include the prompt, earlier messages, instructions from the app, and text from a document. The **context window** limits how many tokens the model can work with in one request. In a long chat, an app may select or summarize older messages to make room.
 
-The app gave the assistant this one line.
-
-> Standard items can be returned within 30 days.
-
-Would you promise a refund from that sentence? Take another look at the word *standard*.
-
-The cashier can see the next line, too.
-
-> Clearance items can be returned within 7 days.
-
-Day twelve is too late. The assistant had enough information to say “I need the clearance policy.” It went wrong when it applied the standard rule to your notebook.
-
-When an AI gives a surprising answer about a document, ask **“Which part did it actually see?”**
-
-[How does the app choose which part to send?](../guided-builds/the-missing-seven-days.md)
+[What happens when the missing detail sounds easy to guess?](why-can-an-answer-be-wrong.md)
