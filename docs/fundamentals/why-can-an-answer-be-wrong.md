@@ -8,4 +8,4 @@ Read the ticket again. It gives a time. Where did the platform number come from?
 
 For this question, the missing piece is the current departure board. If the app supplies the correct listing, you can check the answer against it. If all you have is the ticket, the platform is still unknown.
 
-[Use that idea in the first worked example](../guided-builds/the-seven-day-return.md)
+[Return to the handbook contents](../../README.md)

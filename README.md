@@ -1,6 +1,6 @@
 # The LLM Engineering Handbook
 
-What happens between typing a question and seeing an answer appear, a few words at a time? Start with the model. Each short lesson answers one question and leads into the next.
+A step-by-step guide to understanding language models and building systems with them. Start with one short question at a time.
 
 ## Fundamentals
 
@@ -10,6 +10,6 @@ What happens between typing a question and seeing an answer appear, a few words 
 4. [What can the model see in a conversation?](docs/fundamentals/what-can-the-model-see.md)
 5. [Why can a confident answer be wrong?](docs/fundamentals/why-can-an-answer-be-wrong.md)
 
-## First worked example
+## Planned sections
 
-[The seven-day return](docs/guided-builds/the-seven-day-return.md) follows a customer and a cashier who get different answers from the same shop policy. It leads into retrieval-augmented generation (RAG).
+**Building blocks** will cover embeddings, search, tool calls, and evaluation. **System design** will bring those ideas together in worked designs. Each design will link to implementation choices, managed services, and optional projects. Interview prompts will let readers practice the same decisions.
