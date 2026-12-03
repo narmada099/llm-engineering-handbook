@@ -1,8 +1,12 @@
-# What does a language model actually do?
+# What is a large language model (LLM)?
 
-Type “The best way to get across the river is by” and stop. *Boat* would be a reasonable next word. So would *ferry*. Now put “The bridge reopened this morning” just before that sentence. Suddenly *bus* sounds reasonable too. You changed what came before the gap, and that changed what would make sense after it.
+A **large language model (LLM)** is a model trained on large amounts of text that can generate language one **token** at a time. A token is a small unit of text, sometimes a word and sometimes just part of one. When you ask a model to explain a paragraph, translate it, or draft an email, it uses what it learned during training together with the words in your request to construct a reply.
 
-A **language model** learns to estimate which pieces of text are likely to come next. A **large language model**, or **LLM**, does this with many learned numerical values called parameters. The word *large* refers to the scale of the model. There is no single parameter count at which a language model earns the name. A model used for chat can use the instructions, question, and text already generated to produce a reply, one small piece at a time. That's how the same basic operation can produce a translation, a summary, or a line of dialogue. The text leading into the answer sets a different task in each case.
+## How does it put an answer together?
+
+Type “The best way to get across the river is by” and stop. *Boat* would be a reasonable continuation. So would *ferry*. Now put “The bridge reopened this morning” just before that sentence. Suddenly *bus* sounds reasonable too. You changed the text leading up to the gap, and that changed which answers fit.
+
+At each step, the model estimates how likely different next tokens are, selects one, and repeats with the new token included. The learned numbers that shape these estimates are called **parameters**. The word *large* refers to the model’s scale. There is no single parameter count at which a language model earns the name.
 
 ## From completing a sentence to answering a question
 

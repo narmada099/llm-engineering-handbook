@@ -18,4 +18,4 @@ You can try this with a handful of passages before choosing a database. Search a
 
 ---
 
-Continue reading · [What makes a prompt useful to an application?](prompts-and-structured-outputs.md)
+Continue reading · [Retrieval-augmented generation (RAG)](rag.md)

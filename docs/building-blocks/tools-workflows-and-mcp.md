@@ -18,4 +18,4 @@ The protocol gives the parties a common way to talk. Your host still has to choo
 
 ---
 
-Continue reading · [How would you know the new version is better?](evaluation.md)
+Continue reading · [AI agents and the agent loop](ai-agents.md)
