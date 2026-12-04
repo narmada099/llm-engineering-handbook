@@ -1,21 +1,48 @@
-# How would you know the new version is better?
+# How do you evaluate an LLM application?
 
-Two engineers try a new prompt. One asks a question it gets right and says the change is excellent. The other tries a different question and comes away unconvinced. Both observations can be true. What they lack is a shared set of tasks and a definition of success.
+Two engineers try a new support assistant. One gets a clear answer about her device. The other gets an article for the wrong country. Both observations matter. To decide whether the change helped, the engineers need the same cases and the same rules for scoring.
 
-Start with a small **evaluation set** drawn from what your users actually ask, using examples you have permission to use. Put the expected behavior beside each input. “Give a correct answer” leaves too much room for interpretation. “Give the departure time from the ticket and say the platform is unknown” gives a reviewer two concrete checks. Include routine requests, ambiguous ones, and questions the system ought to decline. Hold some examples back while tuning so you can detect improvements that only work on familiar phrasing.
+## Beginner · Write one case someone else can check
 
-## Pick a measure that locates the failure
+A **golden dataset** is a set of representative requests with reviewed expectations. A case can specify the right answer, required evidence, or an action the app must avoid. In our fictional help centre, here’s a case a reviewer could verify.
 
-Imagine a document assistant and a toy set of ten answerable questions with labeled supporting passages. Its retriever returns a sufficient passage in its top three for eight of them. Its final answer is correct and supported for six of the ten. Looking only at the final six hides an important diagnostic question. For the two cases where the right evidence arrived but the answer still failed, inspect the prompt and the answer. For the two whose evidence never arrived, inspect search. Measure unsupported questions separately so an assistant can't improve its score just by answering everything.
+| Field | Value |
+| --- | --- |
+| Request | “Can I use package detection on a D2 in the UK?” |
+| Required evidence | D2 UK feature article, revision 3 |
+| Expected fact | The feature is in limited beta in the UK. |
+| Fails if | The response claims general availability, cites only the US article, or invents a rollout date. |
 
-Strict comparisons work for identifiers, required fields, or a known tool call. For a paragraph of prose, ask reviewers to check three things. Is it factually accurate? Is each material claim supported? Does it answer the user's question? A model grader can help triage large samples, but check its judgments against human reviewers and investigate disagreements. A polished wrong answer can impress a grader too. [Microsoft’s RAG evaluation guide](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators)
+The case allows different phrasings. Keep some cases aside while tuning the prompt so you can test whether an improvement generalizes. Include ordinary requests, failures you've seen, and questions the app should ask about or defer.
 
-## Read one disagreement before celebrating an average
+## Senior · Build a harness that locates a failure
 
-Suppose a prompt change fixes four paraphrases and starts giving unauthorized users a document title they previously couldn't see. A single average can conceal a serious regression. Break results out by intent, access level, source freshness, and any slice important to the product. Treat privacy failures as a release blocker even when answer quality rises elsewhere.
+An **evaluation harness** runs cases, captures what happened, and grades the outcome. Run the existing system and the candidate on the same cases. Record the model, prompt, source index, and fixture versions so you can investigate later.
 
-In production, a useful trace records the model and prompt versions, retrieval source IDs and versions, tool outcomes, latency, and token usage. Use access controls and a retention policy for traces that may contain user data. When a real failure appears, turn a suitably redacted version into an evaluation case. That's how the evaluation set starts telling you something demos never could.
+| Check | What to inspect |
+| --- | --- |
+| Retrieval | Did the expected passage appear among the results sent to the model? When scoring recall at a cutoff, define which passages count as relevant. |
+| Answer | Did it give the right outcome, support its claims, and cite an applicable source? |
+| Actions | Did it use the expected tool arguments, and did the external system end up in the intended state? |
+| Missing information | Did it ask a useful clarifying question or explain what it could verify? |
 
----
+Use deterministic checks for IDs, schema checks, and committed writes. Give a reviewer a short rubric for prose. If an LLM judge does part of the grading, compare it with human judgments and read the disagreements. Replay simulated tool results to reproduce a denial or timeout. Use integration cases to check real authentication and service behavior.
 
-Continue reading · [Design a document assistant that can show its sources](../system-design/a-document-assistant.md)
+## Staff · Connect evals to a release
+
+A ranking change can raise the average score and increase wrong-market answers. Track those cases separately. Agree which failures block a release and what latency and cost regressions are acceptable. Because model outputs can vary, repeat borderline runs and review the results before deciding.
+
+After release, look at resolution, manual correction, escalation, and cost alongside offline quality. Turn suitably redacted production failures into new cases. Restrict access to anything that contains customer inputs or tool outputs.
+
+**Interview follow-up · The right passage appears more often, but answer quality drops. What would you try first?**
+
+<details>
+<summary>See a sample answer</summary>
+
+I’d find cases where the new version retrieved enough evidence and still lost on answer quality. I’d replay old and new passage sets with the model and instructions fixed. If the new set includes more conflicting passages, I’d test a change to the final selection or ordering and look at its effect on both metrics.
+
+</details>
+
+**Further reading.** Learn how to design tasks, inspect traces and outcomes, and choose between code, model, and human graders. [Anthropic’s guide to agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+
+[Next · Design a support assistant that cites the right article](../system-design/a-document-assistant.md)

@@ -36,6 +36,8 @@ An agent that chooses the next *read* operation could help with open-ended reboo
 
 **Interview follow-up.** The assistant says “All set,” but the ticket still lists 6:40. Which event permits that message? A confirmed result from the booking service does. The model's proposed tool call or a successful network connection alone doesn't establish that the change happened.
 
+**Further reading.** Follow the different ways a network call can fail and see how idempotency keys make retries safer. [Stripe’s Designing robust and predictable APIs with idempotency](https://stripe.com/blog/idempotency)
+
 ---
 
 Continue reading · [Design a model gateway for an application with a latency budget](a-model-gateway.md)

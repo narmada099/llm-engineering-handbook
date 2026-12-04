@@ -12,9 +12,11 @@ Now imagine “Find a time next week when the three of us are free, preferably n
 
 ## Where does MCP fit?
 
-If three assistants need the same calendar integration, each could implement a different way to discover operations and pass arguments. The **Model Context Protocol (MCP)** gives a host application and external servers a common protocol. A host uses an MCP client for the connection. The server can expose tools, resources, and prompts. For this example, the calendar server might expose a read operation for availability and a separate write operation for a reservation. [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+If three assistants need the same calendar integration, each could implement a different way to discover operations and pass arguments. The **Model Context Protocol (MCP)** gives a host application and external servers a common protocol. A host uses an MCP client for the connection. The server can expose tools, resources, and prompts. For this example, the calendar server might expose a read operation for availability and a separate write operation for a reservation.
 
 The protocol gives the parties a common way to talk. Your host still has to choose which servers and tools it makes available. The calendar still owns access checks and booking rules. For a single internal function, a direct call may be all you need. For several hosts sharing a set of integrations, discovery and a standard interface become much more valuable.
+
+**Further reading.** Trace discovery and invocation in an example with a host, client, and server. [MCP architecture overview](https://modelcontextprotocol.io/docs/learn/architecture)
 
 ---
 

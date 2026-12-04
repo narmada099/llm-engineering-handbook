@@ -1,41 +1,35 @@
 # The LLM Engineering Handbook
 
-## Start with three core concepts
+A guide to building the software around language models. Follow a request from the screen to the model, then see what changes when the app needs current data, takes an action, or has to work in production.
 
-1. **[What is an LLM?](docs/fundamentals/what-is-a-language-model.md)** How a model uses patterns learned in training to generate a reply, one token at a time.
-2. **[What is RAG?](docs/building-blocks/rag.md)** How an application finds relevant evidence and gives it to the model to answer a question.
-3. **[What is an AI agent?](docs/building-blocks/ai-agents.md)** How a model chooses a next step, uses a tool, and adapts to the result.
+Start with [What is an LLM?](docs/fundamentals/what-is-a-language-model.md), jump to [What is RAG?](docs/building-blocks/rag.md), or look up [What is an AI agent?](docs/building-blocks/ai-agents.md).
 
-## Full reading path
+## LLM application fundamentals
 
-### Fundamentals
+1. [What is a large language model?](docs/fundamentals/what-is-a-language-model.md)
+2. [How do you choose a model for an application?](docs/fundamentals/choosing-a-model.md)
+3. [Why do models count tokens?](docs/fundamentals/what-is-a-token.md)
+4. [What changes when a model learns?](docs/fundamentals/when-does-a-model-learn.md)
+5. [What can the model see in a conversation?](docs/fundamentals/what-can-the-model-see.md)
+6. [Why can a confident answer be wrong?](docs/fundamentals/why-can-an-answer-be-wrong.md)
+7. [How do you make an LLM reply usable by software?](docs/building-blocks/prompts-and-structured-outputs.md)
 
-- [Large language models (LLMs)](docs/fundamentals/what-is-a-language-model.md)
-- [Tokens and tokenization](docs/fundamentals/what-is-a-token.md)
-- [Training, inference, and fine-tuning](docs/fundamentals/when-does-a-model-learn.md)
-- [Prompts and the context window](docs/fundamentals/what-can-the-model-see.md)
-- [Hallucinations and grounding](docs/fundamentals/why-can-an-answer-be-wrong.md)
+## RAG and evaluation
 
-### Building blocks
+1. [What is retrieval-augmented generation?](docs/building-blocks/rag.md)
+2. [How do you find a passage when the words don’t match?](docs/building-blocks/embeddings-and-search.md)
+3. [What should a searchable passage contain?](docs/building-blocks/rag-ingestion.md)
+4. [How do you evaluate an LLM application?](docs/building-blocks/evaluation.md)
+5. [Worked design · A support assistant that cites the right article](docs/system-design/a-document-assistant.md)
 
-- [Embeddings and search](docs/building-blocks/embeddings-and-search.md)
-- [Retrieval-augmented generation (RAG)](docs/building-blocks/rag.md)
-- [Prompting and structured outputs](docs/building-blocks/prompts-and-structured-outputs.md)
+In these chapters, **Beginner** explains the idea, **Senior** works through a production failure or design choice, and **Staff** considers how the system changes as more users or teams rely on it. Try the interview follow-up before opening the sample answer. Each chapter recommends one further reading source.
+
+## Tools, agents, and system design
+
 - [Tool calling, workflows, and MCP](docs/building-blocks/tools-workflows-and-mcp.md)
 - [AI agents and the agent loop](docs/building-blocks/ai-agents.md)
-- [Evaluation](docs/building-blocks/evaluation.md)
-
-### Worked system designs
-
-- [Design a document assistant with citations](docs/system-design/a-document-assistant.md)
-- [Design an assistant that can change a booking](docs/system-design/a-support-agent.md)
+- [Design a booking assistant that can take action](docs/system-design/a-support-agent.md)
 - [Design a model gateway](docs/system-design/a-model-gateway.md)
-
-### Implementation choices
-
-- [Build your own, use a framework, or use a managed service](docs/implementation/build-or-integrate.md)
-- [Cloud releases and the design choices they affect](docs/implementation/cloud-changes.md)
-
-### Practice
-
-- [Sample projects and interview practice](docs/practice/projects-and-interviews.md)
+- [Build, integrate, or buy](docs/implementation/build-or-integrate.md)
+- [Cloud releases and the decisions they affect](docs/implementation/cloud-changes.md)
+- [Projects and interview practice](docs/practice/projects-and-interviews.md)

@@ -10,6 +10,8 @@ A launch deserves space in an engineering handbook when it changes a decision. K
 
 **A question to carry into the next launch.** Draw a line around the box that the service would take over in your architecture. Write down the input you would give it, the output you need back, and the failure case you'll test. Check current regional availability, limits, pricing, and release status when you actually select a service. A dated announcement records what changed. A trial with your own questions shows whether the change helps.
 
+**Further reading.** See how a primary release log records availability and the components affected by a change. [Amazon Bedrock AgentCore release notes](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html)
+
 ---
 
 Continue reading · [Three small projects you can try on paper or in a model chat](../practice/projects-and-interviews.md)

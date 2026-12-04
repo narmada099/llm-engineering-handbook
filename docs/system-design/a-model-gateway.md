@@ -24,6 +24,8 @@ Roll out a new model on a small traffic slice after offline evaluation. Compare 
 
 **Interview follow-up.** The dashboard shows average latency improved while users report more timeouts. Break the results down by workload and percentile, then separate queue wait from model processing. You may have improved the batch average by taking capacity away from the people typing.
 
+**Further reading.** See how a real gateway represents model backends, request routing, and token-based rate limiting. [Agent Router concepts](https://theagentrouter.ai/docs/concepts/)
+
 ---
 
 Continue reading · [Build it yourself, use a framework, or use a managed service?](../implementation/build-or-integrate.md)

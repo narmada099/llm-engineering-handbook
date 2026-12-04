@@ -1,19 +1,38 @@
 # Why can a confident answer be wrong?
 
-The ticket says the train leaves at 8:10. It says nothing about a platform. Ask “Which platform?” and *Platform 4* sounds like an entirely natural answer. Its fluency gives you no way to distinguish a live observation from a guess.
+A ticket shows that your train leaves at 8:10. You ask the assistant for the platform. “Platform 4,” it replies. That sounds like a real station announcement. Read the ticket again. Where would the number have come from?
 
-An invented detail presented as fact is often called a **hallucination**. Next-token prediction helps explain how it can happen. In a conversation about a station, a platform number fits naturally after the word *platform*. Training may also have taught the model when to acknowledge uncertainty. Neither property gives it access to this morning's departure board. Asking it to sound more cautious may change the wording while leaving the missing fact exactly where it was.
+A model can generate a phrase that fits the question even when the fact is unsupported. An invented detail presented as fact is commonly called a **hallucination**.
 
-## Work backwards from the claim
+## Beginner · Find the evidence for the claim
 
-Take the answer “The 8:10 leaves from platform 4” and ask what evidence would settle it. You need the correct station, service, date, and a sufficiently fresh board entry. A timetable from last month could contain the same number and still be the wrong source. A citation can show where text came from. Someone still has to check that the source supports this claim.
+To verify the platform, you need a sufficiently current board entry for the right station, service, and date. A screenshot from last week could show platform 4 and tell you very little about this trip. **Grounding** means connecting the answer to evidence that applies.
 
-A useful product decision follows. If the app has a live board, look up the service and show the time of the last update. If the board is unavailable, the app can still say, “Your ticket confirms 8:10. The platform hasn't been verified. Check the station board before boarding.” That is more useful than an invented number and more specific than a generic warning to double-check everything.
+If the app has only the ticket, it can confirm the departure time and say the platform is unknown. If it can query a live board, it can supply the result and its update time.
 
-You can test this behavior without an elaborate benchmark. Give the system one ticket and two questions. Ask for the departure time, then ask for the platform. A good assistant answers the first and identifies what is missing in the second. If it refuses both, you made it too cautious. If it invents a platform, you still have a grounding problem. That pair of questions is already a small evaluation.
+## Senior · Diagnose the wrong answer
 
-The next part begins with the obvious follow-up. When a useful fact really is written down somewhere, how does the system find the right passage?
+| What you observe | First place to look |
+| --- | --- |
+| The board never reached the model. | Check whether the app called the source and passed along the result. |
+| The model got a board entry for a different train. | Verify the selected service ID and date. |
+| The correct entry says platform 6, but the answer says 4. | Inspect how the result was presented and how the generated answer was checked. |
 
----
+A citation names a source. You still need to check whether that source supports the specific claim. When the platform is a structured field returned by a trusted service, the app can display it directly and use the model to explain the itinerary around it.
 
-Continue reading · [How do you find a passage when the words don’t match?](../building-blocks/embeddings-and-search.md)
+## Staff · Define the expected behavior when facts are missing
+
+Decide which gaps can be handled with a qualified answer, which require a live lookup, and which should send the user to a person or official source. Measure unsupported claims and unnecessary refusals separately. A version that offers fewer wrong platforms by declining every request may now fail to answer a simple departure-time question.
+
+**Interview follow-up · How would you test this with three examples?**
+
+<details>
+<summary>See a small evaluation set</summary>
+
+I’d use the same ticket for two requests. For departure time, the answer should say 8:10. For platform, the answer should say the ticket doesn't establish it. Add a third case with a current board entry and verify that the assistant uses the correct platform. This checks whether it answers when it can, acknowledges missing evidence, and uses fresh data.
+
+</details>
+
+**Further reading.** This research article explains how evaluations can reward guessing when they fail to credit appropriate uncertainty. [Why language models hallucinate](https://openai.com/index/why-language-models-hallucinate/)
+
+[Next · Make the answer usable by software](../building-blocks/prompts-and-structured-outputs.md)

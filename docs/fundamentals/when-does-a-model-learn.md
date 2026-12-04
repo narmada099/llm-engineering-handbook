@@ -1,17 +1,41 @@
-# When does a model learn?
+# What changes when a model learns?
 
-You tell a chat assistant, “Use British spelling.” Its next reply contains *colour*. Did the model just learn something? In the everyday sense, it followed your preference. In engineering terms, there are two very different ways to make that happen.
+Tell an assistant to use British spelling and it may write *colour* in its next reply. The answer changed because the app supplied a new instruction. The model’s learned parameters can stay fixed.
 
-During **training**, the model's internal numbers, called *weights*, change. One common stage, **pretraining**, lets a model predict the next token in examples and compares its predictions with what actually followed. Suppose a passage ends in “posted the letter through the letterbox.” Even before the last word, several endings are plausible. The training process adjusts the weights in a direction that makes the observed continuation more likely in that context. Repeated across many passages, those adjustments capture useful regularities in language. Later training can use examples of instructions and desirable responses to improve how the model follows requests.
+**Training** changes those parameters. **Inference** uses a trained model to produce an output for an input. That distinction matters when a team says it wants to “teach the model our product.”
 
-During **inference**, an already-trained model uses its weights and the current input to generate an output. Your spelling preference can affect every word of the reply while the weights stay fixed. If another conversation doesn't include the preference, the model may revert to its usual spelling. A chat product can appear to remember by storing the preference and supplying it in later requests.
+## Beginner · Change the request or change the source?
 
-## Which kind of change do you need?
+Imagine your team needs release notes written in a consistent house style. It also wants the assistant to answer questions about a release published this morning.
 
-Suppose every release note your team writes has three short paragraphs in a particular house style. Start by putting the style instructions and a good example in the prompt. You can change the example this afternoon and inspect the next result. If the task recurs at volume and a measured problem persists, **fine-tuning** is another option. Train a model further on carefully selected examples and check its behavior on examples held out from training. That costs more effort, but the behavior can carry across many requests.
+For the house style, put the desired format and an example in the prompt. You can edit the example and immediately try another request. For the morning release, give the assistant the new release note at answer time. If the feature limit changes tomorrow, the team can update the source and the customer can check the citation.
 
-Now suppose today's release changes a feature limit from 10 to 20. The source of truth is a versioned release note. An application can read that note at answer time, cite it, and replace it when the limit changes again. For changing facts, maintaining an accessible source is usually the more direct engineering job. A system can use both techniques at once. One shapes how the model tends to answer, the other supplies the facts this particular answer needs.
+| You need | First approach to try |
+| --- | --- |
+| A consistent answer format | Define the output and provide examples. |
+| The latest product limits | Read from a maintained source at request time. |
+| An exact account balance | Query the billing service. |
+| A repeated behavior that still misses a measured quality bar | Evaluate whether fine-tuning can help. |
 
----
+## Senior · Decide whether to fine-tune
 
-Continue reading · [What can the model see in a conversation?](what-can-the-model-see.md)
+**Fine-tuning** trains an existing model further on examples of the behavior you want. It adds a training dataset and a model version to operate. Keep a set of examples aside that you won't use to write prompts or train the model. Compare the current system with the tuned one on those cases.
+
+If a prompt example already produces the format consistently, it might be all you need. If the model keeps omitting a required section on varied inputs despite good instructions and validation, a tuning trial could be worthwhile. Measure omissions, editing work, and operating cost, including on unfamiliar inputs.
+
+## Staff · Give facts and behavior clear owners
+
+Product teams maintain versioned information. The team responsible for the assistant can track prompts, datasets, evals, and model choices. A stale feature limit is easier to diagnose when you can see the source version. A missing section is easier to diagnose when you know exactly which instructions and model were used. Keep enough version history to compare a change and reverse it when necessary.
+
+**Interview follow-up · Should we fine-tune every time the support handbook changes?**
+
+<details>
+<summary>Sample answer</summary>
+
+I’d update the source and test that the application finds and cites the new revision. I’d consider fine-tuning if the model repeatedly failed a defined task even when the correct material was already in its input.
+
+</details>
+
+**Further reading.** OpenAI’s optimization guide walks through using evals, prompting, and fine-tuning to improve an application. [Model optimization](https://developers.openai.com/api/docs/guides/model-optimization)
+
+[Next · What can the model see?](what-can-the-model-see.md)

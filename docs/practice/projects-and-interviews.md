@@ -30,6 +30,8 @@ Take the document assistant and set aside 35 minutes. Spend the first five agree
 
 Score the explanation on four observable things. Could a listener trace one request from question to citation? Could they tell where access was enforced? Did you use a failure to justify adding a component? Did you name a measurement that might change your mind? Those questions work just as well in a real design review. That's the point of learning the fundamentals first.
 
+**Further reading.** Compare your timed design against a worked interview structure for requirements, architecture, and deep dives. [Hello Interview’s delivery framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery)
+
 ---
 
 [Return to the handbook contents](../../README.md)

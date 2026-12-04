@@ -22,6 +22,8 @@ You can implement the loop with a set of permitted functions, a record of the re
 
 An agent can use retrieval as one of its tools. A document assistant that always retrieves passages and then writes an answer is doing RAG. Giving the model responsibility for choosing its next step introduces the agent loop. The two ideas can be used together. [Worked design for an assistant that takes action](../system-design/a-support-agent.md)
 
+**Further reading.** Compare workflows with agents using graduated patterns, from routing and parallel work to tool-driven loops. [Anthropic’s Building effective AI agents](https://www.anthropic.com/research/building-effective-agents)
+
 ---
 
-Continue reading · [Evaluation](evaluation.md)
+Continue reading · [Design a booking assistant that can take action](../system-design/a-support-agent.md)
